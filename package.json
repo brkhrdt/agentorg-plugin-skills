@@ -13,7 +13,7 @@
     "build:types": "tsc -p tsconfig.types.json",
     "test:binary": "ORG_BINARY=../agentorg/dist/agentorg vitest run tests/binary-loading.test.ts"
   },
-  "peerDependencies": { "agent-organization": "^0.1.0" },
+  "peerDependencies": { "agent-organization": "0.1.0" },
   "dependencies": {
     "yaml": "^2.8.0",
     "zod": "^4.1.5"
