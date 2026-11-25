@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "type": "module",
   "engines": { "node": ">=22.14" },
-  "exports": {
-    ".": "./src/index.ts"
-  },
+  "files": ["dist/", "README.md"],
+  "exports": { ".": "./dist/skills.js" },
   "scripts": {
     "test": "vitest run --testTimeout=15000",
     "check": "tsc --noEmit",
     "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
     "test:binary": "ORG_BINARY=../agentorg/dist/agentorg vitest run tests/binary-loading.test.ts"
   },
   "dependencies": {
@@ -17,15 +17,13 @@
     "zod": "^4.1.5"
   },
   "devDependencies": {
-    "@agentorg/plugin-pi-agent": "file:../agentorg-plugin-pi-agent",
-    "@agentorg/plugin-unique-cwd": "file:../agentorg-plugin-unique-cwd",
     "@agentclientprotocol/sdk": "1.7.0",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@types/node": "^22.0.0",
+    "agent-organization": "file:../agentorg",
     "esbuild": "^0.25.0",
     "vitest": "^3.2.4",
     "@xterm/headless": "^6.0.0",
-    "agent-organization": "file:../agentorg",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   }
